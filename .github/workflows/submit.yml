@@ -1,4 +1,4 @@
-name: 部署到服务器
+name: 部署到 GitHub Pages 与服务器
 
 on:
   push:
@@ -13,7 +13,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: latest
+
+      - name: 安装依赖
+        run: bun install
+
+      - name: 构建
+        run: bunx vue-tsc -b && bunx vite build --base=/yashidu
+
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 上传 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  server:
     runs-on: ubuntu-latest
     steps:
       - name: 检出
