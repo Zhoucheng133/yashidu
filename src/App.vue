@@ -30,6 +30,43 @@ function setMode(next: Mode) {
   mode.value = next
 }
 
+/* 移动端表单切换时，让所在网格行平滑伸缩 */
+const PANEL_SWITCH_MS = 320
+const panelWrap = ref<HTMLElement | null>(null)
+let panelHeightBefore: number | null = null
+
+watch(mode, () => {
+  const wrap = panelWrap.value
+  panelHeightBefore = wrap?.getBoundingClientRect().height ?? null
+  if (wrap && panelHeightBefore !== null) wrap.style.height = `${panelHeightBefore}px`
+}, { flush: 'pre' })
+
+function onPanelEnter(el: Element, done: () => void) {
+  const wrap = panelWrap.value
+  const from = panelHeightBefore
+  panelHeightBefore = null
+  if (!wrap || from === null) { done(); return }
+
+  const to = (el as HTMLElement).offsetHeight
+  wrap.style.transition = 'none'
+  wrap.style.height = `${from}px`
+  void wrap.offsetHeight
+  wrap.style.transition = `height ${PANEL_SWITCH_MS}ms cubic-bezier(.22, 1, .36, 1)`
+  wrap.style.height = `${to}px`
+  setTimeout(() => {
+    wrap.style.height = ''
+    wrap.style.transition = ''
+    done()
+  }, PANEL_SWITCH_MS)
+}
+
+function onPanelAfterEnter() {
+  if (panelWrap.value) {
+    panelWrap.value.style.height = ''
+    panelWrap.value.style.transition = ''
+  }
+}
+
 /* 结果卡片切换时的平滑伸缩 */
 const RESULT_SWITCH_MS = 320
 const resultBody = ref<HTMLElement | null>(null)
@@ -182,8 +219,9 @@ async function copyResult() {
     </div>
 
     <div class="grid grid-cols-1 items-start gap-4 min-[880px]:grid-cols-[minmax(0,1fr)_372px]">
-      <Transition :name="`panel-${slideDir}`" mode="out-in">
-        <section :key="mode" class="card">
+      <div ref="panelWrap" class="min-w-0 overflow-hidden">
+        <Transition :name="`panel-${slideDir}`" mode="out-in" @enter="onPanelEnter" @after-enter="onPanelAfterEnter">
+          <section :key="mode" class="card">
           <!-- 灌砂法 -->
           <div v-if="mode === 'sand'" class="grid grid-cols-2 gap-x-3.5 gap-y-3">
             <label class="field-rise flex min-w-0 flex-col gap-1.5" style="--i: 0">
@@ -291,8 +329,9 @@ async function copyResult() {
               <span>干密度 <b class="mono font-semibold text-[#475569]">ρd = ρw / (1 + 0.01w)</b></span>
             </template>
           </div>
-        </section>
-      </Transition>
+          </section>
+        </Transition>
+      </div>
 
       <aside class="card min-[880px]:sticky min-[880px]:top-4">
         <div ref="resultBody" class="relative overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(.22,1,.36,1)]">
