@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="flex h-[43px] items-stretch gap-1.5">
+  <div class="flex h-10.75 items-stretch gap-1.5">
     <button
       type="button"
       class="relative flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border-[1.5px] border-line bg-[#fbfdff] text-accent-dark transition-[background-color,border-color,color,transform] duration-100 hover:border-accent hover:bg-[#f0fdfa] active:scale-[.96] active:border-accent active:bg-accent active:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-[#fbfdff] disabled:hover:text-accent-dark disabled:active:scale-100"
@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
       @lostpointercapture="stopHold"
       @contextmenu.prevent
     >
-      <span class="h-[2px] w-4 rounded-[1px] bg-current" />
+      <span class="h-0.5 w-4 rounded-[1px] bg-current" />
     </button>
 
     <output
@@ -117,8 +117,8 @@ onBeforeUnmount(() => {
       @lostpointercapture="stopHold"
       @contextmenu.prevent
     >
-      <span class="absolute h-[2px] w-4 rounded-[1px] bg-current" />
-      <span class="absolute h-4 w-[2px] rounded-[1px] bg-current" />
+      <span class="absolute h-0.5 w-4 rounded-[1px] bg-current" />
+      <span class="absolute h-4 w-0.5 rounded-[1px] bg-current" />
     </button>
   </div>
 </template>

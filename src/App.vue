@@ -146,7 +146,7 @@ async function copyResult() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-[1120px] px-4 pt-[18px] pb-[104px] min-[880px]:pb-10">
+  <div class="mx-auto max-w-280 px-4 pt-4.5 pb-26 min-[880px]:pb-10">
     <header class="field-rise mb-3.5 flex items-center justify-between gap-4" style="--i: 0">
       <div class="flex items-center gap-3">
         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-dark">
@@ -175,7 +175,7 @@ async function copyResult() {
         type="button"
         role="tab"
         :aria-selected="mode === m"
-        class="relative z-10 cursor-pointer rounded-[9px] py-[11px] text-[15px] font-semibold transition-[color,transform] duration-200 active:scale-[.98]"
+        class="relative z-10 cursor-pointer rounded-[9px] py-2.75 text-[15px] font-semibold transition-[color,transform] duration-200 active:scale-[.98]"
         :class="mode === m ? 'text-accent-dark' : 'text-[#475569] hover:text-ink'"
         @click="setMode(m)"
       >{{ m === 'sand' ? '灌砂法' : '环刀法' }}</button>
@@ -281,7 +281,7 @@ async function copyResult() {
             </label>
           </div>
 
-          <div class="mt-4 flex flex-wrap gap-x-[22px] gap-y-1 border-t border-dashed border-line pt-3 text-[12.5px] text-muted">
+          <div class="mt-4 flex flex-wrap gap-x-5.5 gap-y-1 border-t border-dashed border-line pt-3 text-[12.5px] text-muted">
             <template v-if="mode === 'sand'">
               <span>试坑体积 <b class="mono font-semibold text-[#475569]">V = (m1 − m2 − m4) / ρs</b></span>
               <span>干密度 <b class="mono font-semibold text-[#475569]">ρd = ρw / (1 + 0.01w)</b></span>
@@ -300,7 +300,7 @@ async function copyResult() {
             <div :key="mode" class="w-full">
               <div class="text-[13px] font-semibold tracking-[.5px] text-muted">压实度 K</div>
 
-        <div class="mt-0.5 min-h-[64px]">
+        <div class="mt-0.5 min-h-16">
           <Transition name="value" mode="out-in">
             <div
               :key="kText"
@@ -327,7 +327,7 @@ async function copyResult() {
           </div>
         </Transition>
 
-        <p class="mt-2 min-h-[18px] text-[12.5px] text-muted">
+        <p class="mt-2 min-h-4.5 text-[12.5px] text-muted">
           {{ result.ok ? `要求压实度 ≥ ${result.req.toFixed(1)}%` : result.msg }}
         </p>
 
@@ -341,7 +341,7 @@ async function copyResult() {
 
         <div class="relative mt-3 border-t border-dashed border-line pt-2.5">
           <TransitionGroup name="rows" tag="dl" class="relative m-0">
-            <div v-for="row in detailRows" :key="row.key" class="flex justify-between gap-3 py-[3px] text-[13.5px]">
+            <div v-for="row in detailRows" :key="row.key" class="flex justify-between gap-3 py-0.75 text-[13.5px]">
               <dt class="m-0 text-muted">{{ row.label }}</dt>
               <dd class="tnum m-0 font-semibold">{{ row.value }}</dd>
             </div>
@@ -388,7 +388,7 @@ async function copyResult() {
   <Transition name="toast">
     <div
       v-if="toast"
-      class="toast-pos fixed bottom-[84px] left-1/2 z-[60] flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[13.5px] whitespace-nowrap text-white shadow-lg min-[880px]:bottom-6"
+      class="toast-pos fixed bottom-21 left-1/2 z-60 flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[13.5px] whitespace-nowrap text-white shadow-lg min-[880px]:bottom-6"
       role="status"
     >
       <svg v-if="toastIcon === 'ok'" class="h-4 w-4 text-[#5eead4]" viewBox="0 0 16 16" fill="none" aria-hidden="true">

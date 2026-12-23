@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
     <button
       ref="trigger"
       type="button"
-      class="flex h-[43px] w-full cursor-pointer items-center rounded-[9px] border-[1.5px] bg-[#fbfdff] pr-3 pl-3 text-ink outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-accent/60 focus:border-accent focus:bg-white focus:ring-[3px] focus:ring-accent/15"
+      class="flex h-10.75 w-full cursor-pointer items-center rounded-[9px] border-[1.5px] bg-[#fbfdff] pr-3 pl-3 text-ink outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-accent/60 focus:border-accent focus:bg-white focus:ring-[3px] focus:ring-accent/15"
       :class="open ? 'border-accent bg-white ring-[3px] ring-accent/15' : 'border-line'"
       role="combobox"
       :aria-label="ariaLabel"
@@ -283,7 +283,7 @@ onBeforeUnmount(() => {
               >{{ COLUMN_LABELS[col - 1] }}</div>
               <div
                 :ref="(el) => setListRef(col - 1, el)"
-                class="nice-scroll relative h-[190px] overflow-y-auto p-1"
+                class="nice-scroll relative h-47.5 overflow-y-auto p-1"
               >
                 <button
                   v-for="digit in 10"
