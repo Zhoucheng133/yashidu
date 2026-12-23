@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
     <button
       ref="trigger"
       type="button"
-      class="tnum flex h-[43px] w-full cursor-pointer items-center justify-end rounded-[9px] border-[1.5px] bg-[#fbfdff] pr-14 pl-3 text-right text-[16px] text-ink outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-accent/60 focus:border-accent focus:bg-white focus:ring-[3px] focus:ring-accent/15"
+      class="flex h-[43px] w-full cursor-pointer items-center rounded-[9px] border-[1.5px] bg-[#fbfdff] pr-3 pl-3 text-ink outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-accent/60 focus:border-accent focus:bg-white focus:ring-[3px] focus:ring-accent/15"
       :class="open ? 'border-accent bg-white ring-[3px] ring-accent/15' : 'border-line'"
       role="combobox"
       :aria-label="ariaLabel"
@@ -236,10 +236,10 @@ onBeforeUnmount(() => {
       @click="toggle"
       @keydown="onKeydown"
     >
-      <span class="truncate">{{ modelValue }}</span>
+      <span class="tnum min-w-0 flex-1 truncate text-right text-[16px]">{{ modelValue }}</span>
       <span class="unit-tag">{{ unit }}</span>
       <svg
-        class="pointer-events-none absolute right-[42px] h-3.5 w-3.5 text-muted transition-transform duration-200"
+        class="ml-1.5 h-3.5 w-3.5 shrink-0 text-muted transition-transform duration-200"
         :class="open ? 'rotate-180 text-accent-dark' : ''"
         viewBox="0 0 16 16"
         fill="none"

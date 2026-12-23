@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref, watchEffect } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, watch, watchEffect } from 'vue'
 import CustomSelect from './components/CustomSelect.vue'
 import DensityStepper from './components/DensityStepper.vue'
 import {
@@ -28,6 +28,34 @@ function setMode(next: Mode) {
   if (next === mode.value) return
   slideDir.value = next === 'ring' ? 'next' : 'prev'
   mode.value = next
+}
+
+/* 结果卡片切换时的平滑伸缩 */
+const RESULT_SWITCH_MS = 320
+const resultBody = ref<HTMLElement | null>(null)
+let resultHeightBefore: number | null = null
+
+watch(mode, () => {
+  resultHeightBefore = resultBody.value?.getBoundingClientRect().height ?? null
+}, { flush: 'pre' })
+
+function onResultEnter(el: Element, done: () => void) {
+  const wrap = resultBody.value
+  const from = resultHeightBefore
+  resultHeightBefore = null
+  if (!wrap || from === null) { done(); return }
+
+  const to = (el as HTMLElement).offsetHeight
+  wrap.style.transition = 'none'
+  wrap.style.height = `${from}px`
+  void wrap.offsetHeight
+  wrap.style.transition = ''
+  wrap.style.height = `${to}px`
+  setTimeout(() => { wrap.style.height = ''; done() }, RESULT_SWITCH_MS)
+}
+
+function onResultAfterEnter() {
+  if (resultBody.value) resultBody.value.style.height = ''
 }
 
 type NumKey = Exclude<keyof SandForm, 's_rs' | 's_rdmax'> | Exclude<keyof RingForm, 'r_rdmax'>
@@ -267,7 +295,10 @@ async function copyResult() {
       </Transition>
 
       <aside class="card min-[880px]:sticky min-[880px]:top-4">
-        <div class="text-[13px] font-semibold tracking-[.5px] text-muted">压实度 K</div>
+        <div ref="resultBody" class="relative overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(.22,1,.36,1)]">
+          <Transition :name="`result-${slideDir}`" @enter="onResultEnter" @after-enter="onResultAfterEnter">
+            <div :key="mode" class="w-full">
+              <div class="text-[13px] font-semibold tracking-[.5px] text-muted">压实度 K</div>
 
         <div class="mt-0.5 min-h-[64px]">
           <Transition name="value" mode="out-in">
@@ -317,14 +348,17 @@ async function copyResult() {
           </TransitionGroup>
         </div>
 
-        <div class="mt-3.5 grid grid-cols-1 gap-2">
-          <button type="button" class="act-btn" :disabled="!result.ok" @click="copyResult">
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <rect x="7" y="7" width="9" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
-              <path d="M13 7V5a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
-            复制结果
-          </button>
+              <div class="mt-3.5 grid grid-cols-1 gap-2">
+                <button type="button" class="act-btn" :disabled="!result.ok" @click="copyResult">
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="9" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M13 7V5a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                  复制结果
+                </button>
+              </div>
+            </div>
+          </Transition>
         </div>
       </aside>
     </div>
