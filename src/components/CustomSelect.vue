@@ -226,8 +226,8 @@ onBeforeUnmount(() => {
     <button
       ref="trigger"
       type="button"
-      class="flex h-10.75 w-full cursor-pointer items-center rounded-[9px] border-[1.5px] bg-[#fbfdff] pr-3 pl-3 text-ink outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-accent/60 focus:border-accent focus:bg-white focus:ring-[3px] focus:ring-accent/15"
-      :class="open ? 'border-accent bg-white ring-[3px] ring-accent/15' : 'border-line'"
+      class="flex h-10.75 w-full cursor-pointer items-center rounded-[9px] border-[1.5px] bg-field pr-3 pl-3 text-ink outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-accent/60 focus:border-accent focus:bg-surface focus:ring-[3px] focus:ring-accent/15"
+      :class="open ? 'border-accent bg-surface ring-[3px] ring-accent/15' : 'border-line'"
       role="combobox"
       :aria-label="ariaLabel"
       :aria-expanded="open"
@@ -255,12 +255,12 @@ onBeforeUnmount(() => {
           v-if="open"
           :id="listId"
           ref="menuEl"
-          class="fixed z-50 overflow-hidden rounded-xl border border-line bg-white shadow-[0_12px_32px_rgba(15,23,42,.15)]"
+          class="fixed z-50 overflow-hidden rounded-xl border border-line bg-surface shadow-menu"
           :style="menuStyle"
           @keydown="onKeydown"
         >
           <!-- 数值预览 -->
-          <div class="flex items-center justify-between gap-2 border-b border-line/80 bg-[#f8fafc] px-3 py-2">
+          <div class="flex items-center justify-between gap-2 border-b border-line/80 bg-subtle px-3 py-2">
             <div class="tnum flex items-baseline text-[22px] leading-none font-bold text-ink">
               <span>{{ intPart }}.</span>
               <span
@@ -279,7 +279,7 @@ onBeforeUnmount(() => {
             <div v-for="col in 3" :key="col" class="min-w-0">
               <div
                 class="border-b border-line/70 py-1.5 text-center text-[11px] font-semibold transition-colors"
-                :class="activeCol === col - 1 ? 'bg-accent/8 text-accent-dark' : 'bg-[#f8fafc] text-muted'"
+                :class="activeCol === col - 1 ? 'bg-accent/8 text-accent-dark' : 'bg-subtle text-muted'"
               >{{ COLUMN_LABELS[col - 1] }}</div>
               <div
                 :ref="(el) => setListRef(col - 1, el)"
@@ -293,12 +293,12 @@ onBeforeUnmount(() => {
                   class="tnum flex h-8 w-full cursor-pointer items-center justify-center rounded-lg text-[15px] font-semibold transition-[background-color,color,transform] duration-100 active:scale-[.96]"
                   :class="[
                     !allowedDigits(col - 1).includes(digit - 1)
-                      ? 'cursor-not-allowed text-[#cbd5e1]'
+                      ? 'cursor-not-allowed text-disabled'
                       : digit - 1 === digits[col - 1]
-                        ? 'bg-accent text-white shadow-sm'
+                        ? 'bg-accent text-on-accent shadow-sm'
                         : digit - 1 === activeRow[col - 1]
                           ? 'bg-accent/10 text-accent-dark'
-                          : 'text-[#334155] hover:bg-slate-50',
+                          : 'text-soft-ink hover:bg-hover',
                   ]"
                   :disabled="!allowedDigits(col - 1).includes(digit - 1)"
                   @click="setDigit(col - 1, digit - 1)"
@@ -308,11 +308,11 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- 操作提示 -->
-          <div class="flex items-center justify-between gap-2 border-t border-line/80 bg-[#f8fafc] px-3 py-1.5">
+          <div class="flex items-center justify-between gap-2 border-t border-line/80 bg-subtle px-3 py-1.5">
             <span class="text-[11px] text-muted">↑↓ 选数 · ←→ 换列 · 可直接键入</span>
             <button
               type="button"
-              class="cursor-pointer rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-accent-dark active:scale-[.97]"
+              class="cursor-pointer rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold text-on-accent transition-colors hover:bg-accent-dark active:scale-[.97]"
               @click="finish"
             >完成</button>
           </div>

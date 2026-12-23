@@ -88,7 +88,7 @@ onBeforeUnmount(() => {
   <div class="flex h-10.75 items-stretch gap-1.5">
     <button
       type="button"
-      class="relative flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border-[1.5px] border-line bg-[#fbfdff] text-accent-dark transition-[background-color,border-color,color,transform] duration-100 hover:border-accent hover:bg-[#f0fdfa] active:scale-[.96] active:border-accent active:bg-accent active:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-[#fbfdff] disabled:hover:text-accent-dark disabled:active:scale-100"
+      class="relative flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border-[1.5px] border-line bg-field text-accent-dark transition-[background-color,border-color,color,transform] duration-100 hover:border-accent hover:bg-hover active:scale-[.96] active:border-accent active:bg-accent active:text-on-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-field disabled:hover:text-accent-dark disabled:active:scale-100"
       aria-label="减小最大干密度"
       :disabled="!canMinus"
       @pointerdown="onPointerDown($event, -1)"
@@ -102,13 +102,13 @@ onBeforeUnmount(() => {
 
     <output
       :key="bumpKey"
-      class="tnum pop-once flex min-w-0 flex-1 items-center justify-center rounded-[9px] border-[1.5px] border-line bg-white text-center text-[17px] font-semibold text-ink"
+      class="tnum pop-once flex min-w-0 flex-1 items-center justify-center rounded-[9px] border-[1.5px] border-line bg-surface text-center text-[17px] font-semibold text-ink"
       :aria-label="ariaLabel"
     >{{ display }}</output>
 
     <button
       type="button"
-      class="relative flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border-[1.5px] border-line bg-[#fbfdff] text-accent-dark transition-[background-color,border-color,color,transform] duration-100 hover:border-accent hover:bg-[#f0fdfa] active:scale-[.96] active:border-accent active:bg-accent active:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-[#fbfdff] disabled:hover:text-accent-dark disabled:active:scale-100"
+      class="relative flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border-[1.5px] border-line bg-field text-accent-dark transition-[background-color,border-color,color,transform] duration-100 hover:border-accent hover:bg-hover active:scale-[.96] active:border-accent active:bg-accent active:text-on-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-field disabled:hover:text-accent-dark disabled:active:scale-100"
       aria-label="增加最大干密度"
       :disabled="!canPlus"
       @pointerdown="onPointerDown($event, 1)"

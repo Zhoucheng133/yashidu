@@ -3,17 +3,87 @@
 @theme {
   --color-canvas: #eef2f6;
   --color-surface: #ffffff;
+  --color-field: #fbfdff;
+  --color-subtle: #f8fafc;
+  --color-tab-track: #dfe6ee;
+  --color-tab-active: #ffffff;
   --color-ink: #0f172a;
+  --color-soft-ink: #334155;
+  --color-soft-ink-2: #475569;
   --color-muted: #64748b;
+  --color-faint: #a8b4c3;
+  --color-disabled: #cbd5e1;
+  --color-empty: #b6c2d0;
   --color-line: #dbe3ec;
+  --color-hover: #f0fdfa;
+  --color-progress: #f1f5f9;
   --color-accent: #0d9488;
   --color-accent-dark: #0f766e;
+  --color-on-accent: #ffffff;
   --color-pass: #15803d;
   --color-pass-bg: #e8f5ec;
   --color-fail: #b91c1c;
   --color-fail-bg: #fdeaea;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
-  --shadow-tab: 0 1px 3px rgba(15, 23, 42, .12);
+  --color-toast: #0f172a;
+  --color-toast-ink: #ffffff;
+  --color-toast-ok: #5eead4;
+  --color-toast-err: #fca5a5;
+  --color-scroll: #cbd5e1;
+  --color-scroll-hover: #94a3b8;
+}
+
+@theme inline {
+  --shadow-card: var(--app-shadow-card);
+  --shadow-tab: var(--app-shadow-tab);
+  --shadow-bar: var(--app-shadow-bar);
+  --shadow-menu: var(--app-shadow-menu);
+}
+
+:root {
+  --app-shadow-card: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+  --app-shadow-tab: 0 1px 3px rgba(15, 23, 42, .12);
+  --app-shadow-bar: 0 -6px 20px rgba(15, 23, 42, .09);
+  --app-shadow-menu: 0 12px 32px rgba(15, 23, 42, .15);
+}
+
+/* 自动跟随系统深色模式 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-canvas: #0b1220;
+    --color-surface: #141e2e;
+    --color-field: #1a2739;
+    --color-subtle: #1b283b;
+    --color-tab-track: #1e2c3f;
+    --color-tab-active: #2a3c52;
+    --color-ink: #f1f5f9;
+    --color-soft-ink: #dbe4ef;
+    --color-soft-ink-2: #cbd5e1;
+    --color-muted: #94a3b8;
+    --color-faint: #64748b;
+    --color-disabled: #46586e;
+    --color-empty: #52657d;
+    --color-line: #2b3c52;
+    --color-hover: #163832;
+    --color-progress: #223247;
+    --color-accent: #2dd4bf;
+    --color-accent-dark: #5eead4;
+    --color-on-accent: #042f2e;
+    --color-pass: #4ade80;
+    --color-pass-bg: rgba(34, 197, 94, .16);
+    --color-fail: #f87171;
+    --color-fail-bg: rgba(239, 68, 68, .16);
+    --color-toast: #e2e8f0;
+    --color-toast-ink: #0f172a;
+    --color-toast-ok: #0f766e;
+    --color-toast-err: #b91c1c;
+    --color-scroll: #33465e;
+    --color-scroll-hover: #475d78;
+    --app-shadow-card: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .28);
+    --app-shadow-tab: 0 1px 3px rgba(0, 0, 0, .4);
+    --app-shadow-bar: 0 -6px 20px rgba(0, 0, 0, .35);
+    --app-shadow-menu: 0 16px 40px rgba(0, 0, 0, .55);
+  }
 }
 
 @layer base {
@@ -43,7 +113,7 @@
   }
 
   .field-label {
-    @apply flex items-baseline gap-1 text-[13px] font-semibold text-[#334155];
+    @apply flex items-baseline gap-1 text-[13px] font-semibold text-soft-ink;
   }
 
   .field-hint {
@@ -51,11 +121,11 @@
   }
 
   .input-shell {
-    @apply flex h-10.75 items-center rounded-[9px] border-[1.5px] border-line bg-[#fbfdff] pr-3 transition-[border-color,box-shadow,background-color] duration-150 focus-within:border-accent focus-within:bg-white focus-within:ring-[3px] focus-within:ring-accent/15;
+    @apply flex h-10.75 items-center rounded-[9px] border-[1.5px] border-line bg-field pr-3 transition-[border-color,box-shadow,background-color] duration-150 focus-within:border-accent focus-within:bg-surface focus-within:ring-[3px] focus-within:ring-accent/15;
   }
 
   .num-input {
-    @apply tnum h-full min-w-0 flex-1 border-0 bg-transparent py-0 pr-0 pl-3 text-right text-[16px] text-ink outline-none placeholder:text-[#a8b4c3];
+    @apply tnum h-full min-w-0 flex-1 border-0 bg-transparent py-0 pr-0 pl-3 text-right text-[16px] text-ink outline-none placeholder:text-faint;
   }
 
   .unit-tag {
@@ -63,11 +133,11 @@
   }
 
   .act-btn {
-    @apply flex h-10.5 w-full cursor-pointer items-center justify-center gap-2 rounded-[9px] border-[1.5px] border-line bg-white text-[14px] font-semibold text-[#334155] transition-[border-color,color,background-color,transform] duration-150 hover:border-accent hover:text-accent-dark active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line disabled:hover:text-[#334155] disabled:active:scale-100;
+    @apply flex h-10.5 w-full cursor-pointer items-center justify-center gap-2 rounded-[9px] border-[1.5px] border-line bg-surface text-[14px] font-semibold text-soft-ink transition-[border-color,color,background-color,transform] duration-150 hover:border-accent hover:text-accent-dark active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-line disabled:hover:text-soft-ink disabled:active:scale-100;
   }
 
   .act-btn-primary {
-    @apply border-accent bg-accent text-white hover:border-accent-dark hover:bg-accent-dark hover:text-white disabled:border-accent disabled:bg-accent disabled:text-white;
+    @apply border-accent bg-accent text-on-accent hover:border-accent-dark hover:bg-accent-dark hover:text-on-accent disabled:border-accent disabled:bg-accent disabled:text-on-accent;
   }
 }
 
@@ -82,7 +152,7 @@
 /* Thin, unobtrusive scrollbar for long dropdown lists */
 .nice-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: var(--color-scroll) transparent;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
@@ -96,12 +166,12 @@
 }
 
 .nice-scroll::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: var(--color-scroll);
   border-radius: 999px;
 }
 
 .nice-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
+  background-color: var(--color-scroll-hover);
 }
 
 /* Tab / panel switching */

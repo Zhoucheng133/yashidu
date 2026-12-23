@@ -186,24 +186,20 @@ async function copyResult() {
   <div class="mx-auto max-w-280 px-4 pt-4.5 pb-26 min-[880px]:pb-10">
     <header class="field-rise mb-3.5 flex items-center justify-between gap-4" style="--i: 0">
       <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-dark">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 19h16M6 19V9l6-4 6 4v10M9 13h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
+        <img src="/favicon.svg" alt="" width="40" height="40" class="h-10 w-10 shrink-0 rounded-xl shadow-[0_2px_8px_rgba(13,148,136,.28)]" />
         <div>
           <h1 class="m-0 text-[20px] leading-tight font-bold tracking-[.2px] text-ink">压实度计算器</h1>
           <p class="m-0 mt-0.5 text-[12.5px] text-muted">现场快速检测 · 灌砂法 / 环刀法</p>
         </div>
       </div>
-      <div class="mono hidden rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] whitespace-nowrap text-accent-dark shadow-[0_1px_2px_rgba(15,23,42,.04)] min-[880px]:block">
+      <div class="mono hidden rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] whitespace-nowrap text-accent-dark shadow-tab min-[880px]:block">
         K = ρd / ρdmax × 100%
       </div>
     </header>
 
-    <div class="relative mb-3.5 grid grid-cols-2 rounded-xl bg-[#dfe6ee] p-1" role="tablist" aria-label="检测方法">
+    <div class="relative mb-3.5 grid grid-cols-2 rounded-xl bg-tab-track p-1" role="tablist" aria-label="检测方法">
       <div
-        class="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-[9px] bg-white shadow-tab transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)]"
+        class="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-[9px] bg-tab-active shadow-tab transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)]"
         :class="mode === 'ring' ? 'translate-x-full' : 'translate-x-0'"
       />
       <button
@@ -213,7 +209,7 @@ async function copyResult() {
         role="tab"
         :aria-selected="mode === m"
         class="relative z-10 cursor-pointer rounded-[9px] py-2.75 text-[15px] font-semibold transition-[color,transform] duration-200 active:scale-[.98]"
-        :class="mode === m ? 'text-accent-dark' : 'text-[#475569] hover:text-ink'"
+        :class="mode === m ? 'text-accent-dark' : 'text-soft-ink-2 hover:text-ink'"
         @click="setMode(m)"
       >{{ m === 'sand' ? '灌砂法' : '环刀法' }}</button>
     </div>
@@ -321,12 +317,12 @@ async function copyResult() {
 
           <div class="mt-4 flex flex-wrap gap-x-5.5 gap-y-1 border-t border-dashed border-line pt-3 text-[12.5px] text-muted">
             <template v-if="mode === 'sand'">
-              <span>试坑体积 <b class="mono font-semibold text-[#475569]">V = (m1 − m2 − m4) / ρs</b></span>
-              <span>干密度 <b class="mono font-semibold text-[#475569]">ρd = ρw / (1 + 0.01w)</b></span>
+              <span>试坑体积 <b class="mono font-semibold text-soft-ink-2">V = (m1 − m2 − m4) / ρs</b></span>
+              <span>干密度 <b class="mono font-semibold text-soft-ink-2">ρd = ρw / (1 + 0.01w)</b></span>
             </template>
             <template v-else>
-              <span>湿密度 <b class="mono font-semibold text-[#475569]">ρw = (m1 − m0) / V</b></span>
-              <span>干密度 <b class="mono font-semibold text-[#475569]">ρd = ρw / (1 + 0.01w)</b></span>
+              <span>湿密度 <b class="mono font-semibold text-soft-ink-2">ρw = (m1 − m0) / V</b></span>
+              <span>干密度 <b class="mono font-semibold text-soft-ink-2">ρd = ρw / (1 + 0.01w)</b></span>
             </template>
           </div>
           </section>
@@ -344,7 +340,7 @@ async function copyResult() {
             <div
               :key="kText"
               class="tnum leading-[1.05] font-bold tracking-[-1px] transition-colors duration-300"
-              :class="result.ok ? (pass ? 'text-[56px] text-pass' : 'text-[56px] text-fail') : 'my-2.5 text-[22px] tracking-normal text-[#b6c2d0]'"
+              :class="result.ok ? (pass ? 'text-[56px] text-pass' : 'text-[56px] text-fail') : 'my-2.5 text-[22px] tracking-normal text-empty'"
             >{{ result.ok ? kText : '待计算' }}</div>
           </Transition>
         </div>
@@ -370,7 +366,7 @@ async function copyResult() {
           {{ result.ok ? `要求压实度 ≥ ${result.req.toFixed(1)}%` : result.msg }}
         </p>
 
-        <div v-if="result.ok" class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div v-if="result.ok" class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-progress">
           <div
             class="h-full rounded-full transition-[width,background-color] duration-500 ease-out"
             :class="pass ? 'bg-pass' : 'bg-fail'"
@@ -405,7 +401,7 @@ async function copyResult() {
 
   <!-- 移动端底部结果栏 -->
   <Transition name="mbar" appear>
-    <div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-white/95 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(15,23,42,.09)] backdrop-blur-md min-[880px]:hidden">
+    <div class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-line bg-surface/95 px-4 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom))] shadow-bar backdrop-blur-md min-[880px]:hidden">
       <div class="flex items-baseline gap-2">
         <span class="text-[13px] font-semibold text-muted">压实度 K</span>
         <Transition name="value" mode="out-in">
@@ -427,13 +423,13 @@ async function copyResult() {
   <Transition name="toast">
     <div
       v-if="toast"
-      class="toast-pos fixed bottom-21 left-1/2 z-60 flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-[13.5px] whitespace-nowrap text-white shadow-lg min-[880px]:bottom-6"
+      class="toast-pos fixed bottom-21 left-1/2 z-60 flex items-center gap-1.5 rounded-full bg-toast px-4 py-2.5 text-[13.5px] whitespace-nowrap text-toast-ink shadow-lg min-[880px]:bottom-6"
       role="status"
     >
-      <svg v-if="toastIcon === 'ok'" class="h-4 w-4 text-[#5eead4]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <svg v-if="toastIcon === 'ok'" class="h-4 w-4 text-toast-ok" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M3.5 8.5l3 3 6-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
-      <svg v-else class="h-4 w-4 text-red-300" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <svg v-else class="h-4 w-4 text-toast-err" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       </svg>
       {{ toast }}
